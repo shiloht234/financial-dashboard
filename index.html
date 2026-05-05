@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Dashboard</title>
+    <meta name="description" content="Student Budget Dashboard — track and visualize your spending with CSV uploads.">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1 class="dashboard-title">💰 Budget Dashboard</h1>
+            <p class="subtitle">Spending Tracker</p>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Upload Control Panel -->
+            <div class="card control-panel">
+                <div class="file-upload-wrapper">
+                    <label for="fileInput" class="btn btn-primary">
+                        ↑ Upload Data
+                    </label>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx">
+                    <a id="downloadSample"
+                       class="btn btn-outline"
+                       download="sample.csv"
+                       href="sample.csv">
+                        ↓ Download Sample
+                    </a>
+                    <button id="resetBtn" class="btn btn-ghost" type="button">↺ Reset</button>
+                    <span class="status-badge" id="statusIndicator">No data loaded</span>
+                </div>
+                <p class="upload-hint">Upload a CSV or Excel file with columns: date, category, amount</p>
+            </div>
+
+            <!-- Insight Cards -->
+            <div class="insights-container">
+                <div class="insight-card card">
+                    <div class="insight-title">Total Spending</div>
+                    <div class="insight-value" id="totalSpending">--</div>
+                </div>
+                <div class="insight-card card">
+                    <div class="insight-title">Highest Transaction</div>
+                    <div class="insight-value" id="highestSpending">--</div>
+                </div>
+                <div class="insight-card card">
+                    <div class="insight-title">Average Spending</div>
+                    <div class="insight-value" id="averageSpending">--</div>
+                </div>
+                <div class="insight-card card">
+                    <div class="insight-title">Top Category</div>
+                    <div class="insight-value" id="topCategory">--</div>
+                </div>
+            </div>
+
+            <!-- Category Chart -->
+            <div class="card chart-wrapper">
+                <div class="card-label">Spending by Category</div>
+                <div class="chart-container">
+                    <canvas id="myChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Date Chart -->
+            <div class="card chart-wrapper">
+                <div class="card-label">Spending Over Time</div>
+                <div class="chart-container">
+                    <canvas id="dateChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
